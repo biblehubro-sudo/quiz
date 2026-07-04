@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+
+const BibleQuiz = () => {
+  const [solvedCount, setSolvedCount] = useState(0); // 하루 10문제 제한
+  const [score, setScore] = useState(0);
+
+  const handleAnswer = (isCorrect) => {
+    if (solvedCount < 10) {
+      setSolvedCount(solvedCount + 1);
+      if (isCorrect) setScore(score + 10);
+    }
+  };
+
+  return (
+    <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4">
+      <h1 className="text-2xl font-bold text-center text-blue-800">바이블허브 BQ</h1>
+      <p className="text-center text-gray-600">"성경은 하나님의 말씀이다"</p>
+      
+      <div className="bg-blue-50 p-4 rounded-lg">
+        <p className="text-lg">오늘의 학습: {solvedCount} / 10</p>
+        <div className="w-full bg-blue-200 h-2 rounded-full mt-2">
+          <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${solvedCount * 10}%` }}></div>
+        </div>
+      </div>
+
+      <div className="border p-4 rounded-lg">
+        <h2 className="font-semibold text-lg mb-4">문제: 요셉의 채색 옷과 관련된 사건은?</h2>
+        <div className="grid gap-2">
+          {['형들의 시기', '아버지의 편애', '이집트 노예', '꿈의 해석'].map((option, idx) => (
+            <button 
+              key={idx}
+              onClick={() => handleAnswer(idx === 0)}
+              className="p-2 border rounded hover:bg-blue-100 transition"
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {solvedCount >= 10 && (
+        <div className="text-center p-4 bg-green-100 rounded-lg">
+          <p className="font-bold text-green-800">오늘의 학습 완료!</p>
+          <p>내일 다시 찾아주세요. 내일의 말씀이 준비됩니다.</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default BibleQuiz;
